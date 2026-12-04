@@ -1,0 +1,25 @@
+.dashboard {
+  display: flex;
+  flex:1;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border-radius: 8px;
+}
+.app{
+  display:flex;
+  flex:1;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+#heading{
+  text-align:center;
+  background-color: rgb(8, 47, 38);
+  color:blanchedalmond;
+  font-size: 3rem;
+  width:100%;
+  margin: 0 auto;
+}
+

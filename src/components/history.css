@@ -1,0 +1,27 @@
+.history-page {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.history-page h1 {
+  flex: none;
+  text-align: center;
+}
+
+.history-container {
+  width: 100%;
+}
+
+.trans{
+    display:flex;
+    flex-direction: row;
+    align-items:center;
+    gap:20px;
+}
+
+.trans h2,
+.trans p{
+    margin:0;
+}

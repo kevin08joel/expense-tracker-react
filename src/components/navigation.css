@@ -1,0 +1,10 @@
+.navbar {
+    display: flex;
+    flex-direction: column;
+    width: 220px;
+    height: 100vh;
+    gap: 25px;
+    padding: 25px;
+    background-color: rgb(6, 0, 49);
+    color:blanchedalmond;
+}
