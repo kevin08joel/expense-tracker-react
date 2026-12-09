@@ -2,6 +2,8 @@ import Navbar from './components/navigation'
 import Dashboard from './components/dashboard'
 import History from './components/history'
 import Analysis from './components/analysis'
+import Login from './components/login'
+import Register from './components/register'
 import { Route, Routes } from 'react-router'
 import { useEffect, useState } from 'react'
 import './App.css'
@@ -26,19 +28,32 @@ function App() {
         <>
             <h1 id="heading">SPEND-WISE</h1>
             <div className="app">
-                <Navbar />
-
                 <Routes>
-                    <Route path="/" element={
-                        <div className="dashboard">
-                            <Dashboard type="EXPENSES" addtransaction={addtransaction} />
-                            <Dashboard type="INCOME" addtransaction={addtransaction} />
+                    <Route path="/register" element={<div className="auth-page"><Register /></div>}/>
+                    <Route path="/" element={<div className="auth-page"><Login /></div>}/>
+                    <Route path="/dashboard" element={
+                        <div className="workspace">
+                            <Navbar />
+                            <div className="dashboard">
+                                <Dashboard type="EXPENSES" addtransaction={addtransaction} />
+                                <Dashboard type="INCOME" addtransaction={addtransaction} />
+                            </div>
                         </div>
                     } />
 
-                    <Route path="/history" element={<History hist={hist} />} />
+                    <Route path="/history" element={
+                        <div className="workspace">
+                            <Navbar />
+                            <History hist={hist} />
+                        </div>
+                    }/>
 
-                    <Route path="/analysis" element={<Analysis hist={hist}/>} />
+                    <Route path="/analysis" element={
+                        <div className="workspace">
+                            <Navbar />
+                            <Analysis hist={hist}/>
+                        </div>
+                    } />
                 </Routes>
             </div>
         </>
