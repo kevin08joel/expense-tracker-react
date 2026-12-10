@@ -8,6 +8,23 @@ function Register(){
     const navigate = useNavigate()
     const [username, setusername] = useState("")
     const [password, setpassword] = useState("")
+    
+     async function reg_backend(){
+        if(username=="" || password==""){
+            alert("Please fill all the fields")
+            return
+        }
+        const response= await fetch('http://localhost:5000/auth/register',{
+            method : 'POST',
+            headers : { 'Content-Type' : 'application/json'},
+            body : JSON.stringify({
+                username : username,
+                password : password
+            })
+        })
+        const data = await response.json()
+        console.log(data)
+    }
 
     return(
         <>
@@ -20,15 +37,16 @@ function Register(){
             }} />
             </div>
 
-            <div classname="password">
+            <div className="password">
             <p>PASSWORD :</p>
             <input type="password" placeholder="Enter your password" value={password} onChange={(e)=>{
                 setpassword(e.target.value)
             }} />
             </div>
-            <button>REGISTER</button>
+            <button onClick={reg_backend}>REGISTER</button>
         </div>
         </>
     )
 }
+
 export default Register
