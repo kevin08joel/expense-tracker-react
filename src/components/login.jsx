@@ -25,6 +25,13 @@ function Login() {
             })
 
             const data = await response.json()
+            if(response.ok){
+                localStorage.setItem("token",data.token)
+                navigate('/dashboard')
+            }
+            else{
+                alert(data.message)
+            }
             console.log(data)
     }
 

@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt'
 import pool from './database/db.js'
+import jwt from 'jsonwebtoken'
 
 async function register(req, res) {
     try{
@@ -34,7 +35,7 @@ async function login(req, res) {
         const password = req.body.password
 
         const result = await pool.query(
-            'SELECT password FROM users WHERE username = $1',
+            'SELECT password,id FROM users WHERE username = $1',
             [username]
         )
 
@@ -47,7 +48,9 @@ async function login(req, res) {
         const ismatch = await bcrypt.compare(password,result.rows[0].password)
 
         if (ismatch) {
+            const token = jwt.sign({ id: result.rows[0].id}, process.env.jwt_secret , { expiresIn : '1hr'})
             return res.status(200).json({
+                token : token,
                 message: "Login successful"
             })
         }

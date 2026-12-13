@@ -10,17 +10,31 @@ import './App.css'
 
 function App() {
 
-    const [hist, update_hist] = useState(() => {
-        let saved = localStorage.getItem("transaction")
-        return saved ? JSON.parse(saved) : []
-    })
+    const [hist, update_hist] = useState([])
 
-    useEffect(() => {
+     useEffect(() => {
+        const respone = fetch('https://localhost:5000/histry/fetch',{
+            method : 'GET',
+            header : { 'Content-Type': 'application/json' },
+            body : JSON.stringify({
+                token : localStorage.getItem("token")
+            })
+        })
         let save = JSON.stringify(hist)
         localStorage.setItem("transaction", save)
     }, [hist])
 
-    function addtransaction(newtransaction) {
+    async function addtransaction(newtransaction) {
+        const response = await fetch('http://localhost:5000/history/save',{
+            method : 'POST',
+            header : { 'Content-Type': 'application/json' },
+            body : JSON.stringify({
+                transaction : newtransaction,
+                token : localStorage.getItem("token")
+            })
+        })
+        const data = await response.json()
+        if(!response.ok) alert(data.message)
         update_hist([...hist, newtransaction])
     }
 
