@@ -3,7 +3,7 @@ import './login.css'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 
-function Login() {
+function Login(props) {
 
     const navigate = useNavigate()
     const [username, setusername] = useState("")
@@ -27,6 +27,7 @@ function Login() {
             const data = await response.json()
             if(response.ok){
                 localStorage.setItem("token",data.token)
+                props.status(true)
                 navigate('/dashboard')
             }
             else{

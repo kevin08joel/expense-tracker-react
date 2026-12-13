@@ -1,3 +1,4 @@
+
 import Navbar from './components/navigation'
 import Dashboard from './components/dashboard'
 import History from './components/history'
@@ -11,30 +12,46 @@ import './App.css'
 function App() {
 
     const [hist, update_hist] = useState([])
+    let [islogin, update_islogin] = useState((localStorage.getItem("token") !== null) ? true : false)
 
-     useEffect(() => {
-        const respone = fetch('https://localhost:5000/histry/fetch',{
-            method : 'GET',
-            header : { 'Content-Type': 'application/json' },
-            body : JSON.stringify({
-                token : localStorage.getItem("token")
+    useEffect(() => {
+        if (!islogin) return
+
+        fetch('http://localhost:5000/history/fetch', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                token: localStorage.getItem("token")
             })
         })
-        let save = JSON.stringify(hist)
-        localStorage.setItem("transaction", save)
-    }, [hist])
+        .then(response => response.json())
+        .then(data => {
+            update_hist(data)
+        })
+        .catch(error => console.log(error))
+
+    },[islogin])
+
 
     async function addtransaction(newtransaction) {
-        const response = await fetch('http://localhost:5000/history/save',{
-            method : 'POST',
-            header : { 'Content-Type': 'application/json' },
-            body : JSON.stringify({
-                transaction : newtransaction,
-                token : localStorage.getItem("token")
+        const response = await fetch('http://localhost:5000/history/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                topic: newtransaction.topic,
+                amount: newtransaction.amount,
+                type: newtransaction.type,
+                token: localStorage.getItem("token")
             })
         })
+
         const data = await response.json()
-        if(!response.ok) alert(data.message)
+
+        if (!response.ok) {
+            alert(data.message)
+            return
+        }
+
         update_hist([...hist, newtransaction])
     }
 
@@ -44,7 +61,8 @@ function App() {
             <div className="app">
                 <Routes>
                     <Route path="/register" element={<div className="auth-page"><Register /></div>}/>
-                    <Route path="/" element={<div className="auth-page"><Login /></div>}/>
+                    <Route path="/" element={<div className="auth-page"><Login status={update_islogin} /></div>}/>
+
                     <Route path="/dashboard" element={
                         <div className="workspace">
                             <Navbar />

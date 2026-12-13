@@ -15,14 +15,29 @@ router.post('/save', middle , async (req, res) => {
     const user_id = req.user.id
     const data = req.body
     
-    const result = await pool.query('INSERT INTO history (user_id ,topic ,amount ,typ) VALUES($1 ,$2 ,$3 ,$4)',[user_id,data.topic,data.amount,data.type])
+    const result = await pool.query('INSERT INTO history (user_id ,topic ,amount ,type) VALUES($1 ,$2 ,$3 ,$4)',[user_id,data.topic,data.amount,data.type])
 
-    res.status(201)
+    res.status(201).json({
+        message : "transaction saved"})
     }
-    catch(error) {res.status(500).json({message : "error"})}
+    catch(error) {
+        console.log(error)
+        res.status(500).json({message : "error"})
+    }
 })
 
-router.get('/fetch', middle ,(req, res) => {
+router.post('/fetch', middle , async (req, res) => {
+    try{
+    const user_id = req.user.id
+    const result = await pool.query('SELECT topic,amount,type FROM history WHERE user_id = $1',[user_id])
+    const hist = result.rows
+
+    res.status(201).json(hist)
+    }
+    catch(error){
+        console.log(error)
+        res.status(500).json({message : "error"})
+    }
 
 })
 

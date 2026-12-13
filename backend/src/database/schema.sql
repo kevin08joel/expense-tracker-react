@@ -9,5 +9,5 @@ CREATE TABLE history (
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     topic TEXT NOT NULL,
     amount INTEGER NOT NULL,
-    typ TEXT NOT NULL
+    type TEXT NOT NULL
 );
